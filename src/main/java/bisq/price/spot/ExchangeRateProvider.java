@@ -137,12 +137,10 @@ public abstract class ExchangeRateProvider extends PriceProvider<Set<ExchangeRat
         if (get() == null) {
             return;
         }
-        // a stale rate is older than the specified interval, except:
-        // timestamp of 0L is used as special case re: CoinMarketCap and BitcoinAverage
-        //   (https://github.com/bisq-network/bisq-pricenode/issues/23)
+        // a stale rate is older than the specified interval
         long staleTimestamp = new Date().getTime() - STALE_PRICE_INTERVAL_MILLIS;
         Set<ExchangeRate> nonStaleRates = get().stream()
-                .filter(e -> e.getTimestamp() == 0L || e.getTimestamp() > staleTimestamp)
+                .filter(e -> e.getTimestamp() > staleTimestamp)
                 .collect(Collectors.toSet());
         long numberOriginalRates = get().size();
         if (numberOriginalRates > nonStaleRates.size()) {

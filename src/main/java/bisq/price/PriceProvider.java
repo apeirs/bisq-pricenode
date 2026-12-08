@@ -70,7 +70,7 @@ public abstract class PriceProvider<T> implements SmartLifecycle, Supplier<T> {
                 } catch (Throwable t) {
                     // we only log scheduled calls to refresh that fail to ensure that
                     // the application does *not* halt, assuming the failure is temporary
-                    // and on the side of the upstream price provider, eg. BitcoinAverage
+                    // and on the side of the upstream price provider, eg. an exchange API
                     log.warn("refresh failed", t);
                 }
             }

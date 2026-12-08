@@ -50,8 +50,8 @@ public class ExchangeRateControllerContractTest {
 
         // Representative market-price payload (provider metadata + sorted data list).
         Map<String, Object> marketPrices = new LinkedHashMap<>();
-        marketPrices.put("btcAverageTs", 1700000000L);
-        marketPrices.put("btcAverageCount", 1);
+        marketPrices.put("binanceTs", 1700000000L);
+        marketPrices.put("binanceCount", 1);
         marketPrices.put("data", List.of(
                 new ExchangeRate("USD", 100000.5d, 1700000000000L, "TestProvider")));
         when(exchangeRateService.getAllMarketPrices()).thenReturn(marketPrices);
@@ -72,8 +72,8 @@ public class ExchangeRateControllerContractTest {
         mockMvc.perform(get("/getAllMarketPrices"))
                 .andExpect(status().isOk())
                 // per-provider metadata
-                .andExpect(jsonPath("$.btcAverageTs").value(1700000000L))
-                .andExpect(jsonPath("$.btcAverageCount").value(1))
+                .andExpect(jsonPath("$.binanceTs").value(1700000000L))
+                .andExpect(jsonPath("$.binanceCount").value(1))
                 // data array element keys = the pinned ExchangeRate wire contract
                 .andExpect(jsonPath("$.data[0].currencyCode").value("USD"))
                 .andExpect(jsonPath("$.data[0].price").value(100000.5))
